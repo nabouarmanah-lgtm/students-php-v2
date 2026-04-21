@@ -1,0 +1,47 @@
+<?php include 'students.php'; ?>
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>بيانات الطلاب</title>
+    <style>
+        body { font-family: Arial; padding: 30px; background-color: #fff0f5; }
+        h2 { color: #c2185b; text-align: center; font-size: 28px; }
+        table { border-collapse: collapse; width: 70%; margin: auto; overflow: hidden; box-shadow: 0 4px 15px rgba(194,24,91,0.2); }
+        th { background-color: #f48fb1; color: white; padding: 12px; text-align: center; }
+        td { border: 1px solid #f8bbd0; padding: 10px; text-align: center; background-color: #fff; }
+        tr:hover td { background-color: #fce4ec; }
+        .stats { margin: 25px auto; background: linear-gradient(135deg, #fce4ec, #f8bbd0); padding: 20px 30px; width: 65%; border-radius: 16px; color: #880e4f; }
+        .stats h3 { text-align: center; color: #c2185b; }
+        .stats p { font-size: 16px; margin: 8px 0; }
+    </style>
+</head>
+<body>
+
+<h2>🌸 جدول بيانات الطلاب </h2>
+
+<table>
+    <tr>
+        <th>الاسم</th><th>الدرجة</th><th>العمر</th><th>الحالة</th>
+    </tr>
+    <?php foreach ($students as $student): ?>
+    <tr>
+        <td><?= $student["name"] ?></td>
+        <td><?= $student["grade"] ?></td>
+        <td><?= $student["age"] ?></td>
+        <td><?= calculateStatus($student["grade"]) ?></td>
+    </tr>
+    <?php endforeach; ?>
+</table>
+
+<div class="stats">
+    <h3> الإحصائيات</h3>
+    <p> أعلى درجة: <?= $maxGrade ?></p>
+    <p> أقل درجة: <?= $minGrade ?></p>
+    <p> معدل الدرجات: <?= round($avg, 2) ?></p>
+    <p> عدد الناجحين: <?= $passCount ?></p>
+</div>
+
+</body>
+</html>
